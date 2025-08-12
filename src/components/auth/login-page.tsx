@@ -87,11 +87,11 @@ export function LoginPage() {
                         )}
                         <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
-                            <Input id="email" name="email" type="email" placeholder="m@example.com" required />
+                            <Input id="email" name="email" type="email" placeholder="m@example.com" required suppressHydrationWarning />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="password">Password</Label>
-                            <Input id="password" name="password" type="password" required />
+                            <Input id="password" name="password" type="password" required suppressHydrationWarning />
                         </div>
                         </CardContent>
                         <CardFooter>
@@ -120,11 +120,11 @@ export function LoginPage() {
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="email-signup">Email</Label>
-                            <Input id="email-signup" name="email" type="email" placeholder="m@example.com" required />
+                            <Input id="email-signup" name="email" type="email" placeholder="m@example.com" required suppressHydrationWarning />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="password-signup">Password</Label>
-                            <Input id="password-signup" name="password" type="password" required />
+                            <Input id="password-signup" name="password" type="password" required suppressHydrationWarning />
                         </div>
                         </CardContent>
                         <CardFooter>
