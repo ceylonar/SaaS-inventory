@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -66,6 +65,19 @@ export function HomePage() {
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
         }
+        @keyframes pop-in {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .pop-in-animation {
+            animation: pop-in 0.6s ease-out forwards;
+        }
       `}</style>
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
@@ -99,15 +111,32 @@ export function HomePage() {
                 <Link href="/login">Sign Up Now</Link>
               </Button>
             </div>
-             <div className="mt-16 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-                <Image 
-                    src="https://i.postimg.cc/135jJkKN/Group-1.png"
-                    width={1000}
-                    height={600}
-                    alt="StoreFlex Lite Dashboard"
-                    className="rounded-xl shadow-2xl mx-auto"
-                    data-ai-hint="dashboard"
-                />
+            <div className="mt-20 pop-in-animation">
+                <Card className="max-w-4xl mx-auto text-left overflow-hidden border-2 border-primary/20 shadow-2xl shadow-primary/20">
+                    <CardHeader className="bg-gradient-to-r from-primary/10 to-accent/10 p-6">
+                        <div className="flex items-center gap-4">
+                            <Bot className="h-10 w-10 text-primary" />
+                            <div>
+                                <CardTitle className="text-2xl md:text-3xl">Meet Your New AI Assistant</CardTitle>
+                                <CardContent className="p-0 mt-2 text-muted-foreground">Always-on support and data analysis for your business.</CardContent>
+                            </div>
+                        </div>
+                    </CardHeader>
+                    <CardContent className="p-6 grid md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                            <h3 className="font-semibold text-lg">Instant Answers, Any Language</h3>
+                            <p className="text-muted-foreground">
+                                Ask complex questions about your inventory, sales, or customers. Get immediate, accurate answers in your native language. No more digging through spreadsheets.
+                            </p>
+                        </div>
+                        <div className="space-y-4">
+                             <h3 className="font-semibold text-lg">Proactive Business Insights</h3>
+                            <p className="text-muted-foreground">
+                                Your AI assistant analyzes real-time data to provide insights on your financial health, including payables, receivables, and profit trends, helping you make smarter decisions.
+                            </p>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
           </div>
         </section>
