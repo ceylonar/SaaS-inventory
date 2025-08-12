@@ -1,7 +1,9 @@
+
 import 'server-only';
 import { cookies } from 'next/headers';
 import { SignJWT, jwtVerify } from 'jose';
 import type { UserProfile } from './types';
+import { NextRequest, NextResponse } from 'next/server';
 
 const secretKey = process.env.SESSION_SECRET;
 
@@ -37,12 +39,24 @@ export async function getSession() {
   return await decrypt(session);
 }
 
-export async function updateSession() {
-  const sessionData = await getSession();
-  if (!sessionData) return;
+export async function updateSession(request: NextRequest) {
+  const session = request.cookies.get('session')?.value;
+  if (!session) return NextResponse.next();
+
+  const parsed = await decrypt(session);
+  if (!parsed) {
+    return NextResponse.next();
+  }
 
   const newExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
-  const newSession = await encrypt({ user: sessionData.user, expires: newExpires });
-  
-  cookies().set('session', newSession, { expires: newExpires, httpOnly: true });
+  const res = NextResponse.next();
+
+  res.cookies.set({
+    name: 'session',
+    value: await encrypt({ user: parsed.user, expires: newExpires }),
+    expires: newExpires,
+    httpOnly: true,
+  });
+
+  return res;
 }

@@ -21,6 +21,7 @@ import { Loader2 } from 'lucide-react';
 import { Logo } from '../icons/logo';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 function SubmitButton({ children }: { children: React.ReactNode }) {
   const { pending } = useFormStatus();
@@ -61,7 +62,12 @@ export function LoginPage() {
   };
 
   return (
-     <div className="flex min-h-screen items-center justify-center bg-secondary/50 p-4">
+     <div className="flex min-h-screen flex-col items-center justify-center bg-secondary/50 p-4">
+        <div className="absolute top-4 left-4">
+          <Button variant="ghost" asChild>
+            <Link href="/">&larr; Back to Home</Link>
+          </Button>
+        </div>
         <div className="w-full max-w-md">
             <div className="flex justify-center mb-6">
                 <Logo className="h-12 w-12" />
