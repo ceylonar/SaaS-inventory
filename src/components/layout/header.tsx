@@ -12,14 +12,13 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Boxes, LayoutDashboard, Lightbulb, Menu, ShoppingCart as SalesIcon, FileText, Users, Truck, Landmark, HelpCircle, User, LogOut, Receipt, ClipboardList, Bot } from 'lucide-react';
+import { Boxes, LayoutDashboard, Lightbulb, Menu, ShoppingCart as SalesIcon, FileText, Users, Truck, Landmark, HelpCircle, User, Receipt, ClipboardList, Bot } from 'lucide-react';
 import type { Store as StoreType } from '@/lib/types';
 import type { User as AuthUser } from '@/lib/auth';
 import { useEffect, useState } from 'react';
 import { fetchStores } from '@/lib/queries';
 import { ModeToggle } from '../mode-toggle';
 import { Logo } from '../icons/logo';
-import { logout } from '@/lib/auth';
 
 
 const allNavLinks = [
@@ -101,12 +100,6 @@ export function Header({ user }: { user: AuthUser }) {
                     {item.name}
                     </Link>
                 ))}
-                <form action={logout} className="mt-auto">
-                    <Button variant="ghost" className="w-full justify-start gap-4 px-2.5 text-muted-foreground hover:text-foreground">
-                        <LogOut className="h-5 w-5" />
-                        Logout
-                    </Button>
-                </form>
                 </nav>
             </SheetContent>
         </Sheet>
@@ -135,11 +128,6 @@ export function Header({ user }: { user: AuthUser }) {
             </Select>
           )}
         </div>
-         <form action={logout}>
-            <Button variant="ghost" size="icon" className="rounded-full hidden sm:inline-flex" title="Logout">
-                <LogOut className="h-5 w-5" />
-            </Button>
-        </form>
       </div>
     </header>
   );
