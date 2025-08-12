@@ -1,13 +1,19 @@
 
 import type { ReactNode } from 'react';
+import { redirect } from 'next/navigation';
 import { Sidebar } from '@/components/layout/sidebar';
 import { ClientHeader } from '@/components/layout/client-header';
-import { User } from '@/lib/auth';
+import { getUser } from '@/lib/auth';
+import type { User } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const user: User = { id: '1', name: 'Admin', role: 'admin', username: 'admin' };
+  const user = await getUser();
+
+  if (!user) {
+    redirect('/');
+  }
 
   return (
       <div className="flex min-h-screen w-full bg-secondary/50">

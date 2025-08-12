@@ -1,9 +1,9 @@
 
-import { fetchUserProfile, fetchAllUsers } from "@/lib/queries";
 import { User } from "lucide-react";
 import { AccountForm } from "@/components/account/account-form";
 import { UserManagement } from "@/components/account/user-management";
 import { Separator } from "@/components/ui/separator";
+import { fetchUserProfile, fetchAllUsers } from "@/lib/queries";
 
 export default async function AccountPage() {
   const userProfile = await fetchUserProfile();
@@ -16,12 +16,17 @@ export default async function AccountPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Account Settings</h1>
           <p className="text-muted-foreground">
-            Manage your store profile and branding.
+            Manage your store profile, branding, and users.
           </p>
         </div>
       </div>
       
       <AccountForm userProfile={userProfile} />
+      
+      <Separator />
+
+      <UserManagement allUsers={allUsers} />
+
     </div>
   );
 }

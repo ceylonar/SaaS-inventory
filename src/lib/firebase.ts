@@ -1,8 +1,8 @@
+import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
+import { getAuth, connectAuthEmulator } from 'firebase/auth';
+import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-
-const firebaseConfig = {
+const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
@@ -14,21 +14,20 @@ const firebaseConfig = {
 // Initialize Firebase
 let app;
 if (!firebaseConfig.apiKey) {
-    console.warn('Firebase API Key is not set. The app will not connect to Firebase.');
-    // We don't initialize if the key is missing.
-    // Functions trying to use db will fail.
+    console.warn('Firebase API Key is not set. The app will not connect to Firebase. See README.md');
 } else {
     app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 }
 
+const auth = app ? getAuth(app) : null;
 const db = app ? getFirestore(app) : null;
 
 function getFirebaseServices() {
-    if (!app || !db) {
-        throw new Error('Firebase is not initialized. Please check your environment variables.');
+    if (!app || !db || !auth) {
+        throw new Error('Firebase is not initialized. Please check your environment variables (see README.md).');
     }
-    return { db };
+    return { app, db, auth };
 }
 
 
-export { db, getFirebaseServices };
+export { app, db, auth, getFirebaseServices };

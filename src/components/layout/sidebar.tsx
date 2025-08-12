@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Link from 'next/link';
@@ -22,32 +21,14 @@ const navigationLinks = [
   { name: 'Reports', href: '/dashboard/reports', icon: FileText, roles: ['admin'] },
   { name: 'Price Optimizer', href: '/dashboard/price-optimizer', icon: Lightbulb, roles: ['admin'] },
   { name: 'AI Assistant', href: '/dashboard/ai-assistant', icon: Bot, roles: ['admin'] },
-  { name: 'About', href: '/dashboard/about', icon: HelpCircle, roles: ['admin', 'sales'] },
   { name: 'Account', href: '/dashboard/account', icon: AccountIcon, roles: ['admin'] },
+  { name: 'About', href: '/dashboard/about', icon: HelpCircle, roles: ['admin', 'sales'] },
 ];
-
-const icons: { [key: string]: React.ElementType } = {
-  'Dashboard': LayoutDashboard,
-  'Inventory': Boxes,
-  'Sales': SalesIcon,
-  'Buy': Truck,
-  'Orders': ClipboardList,
-  'Customers': Users,
-  'Suppliers': Users,
-  'Moneyflow': Landmark,
-  'Expenses': Receipt,
-  'Reports': FileText,
-  'Price Optimizer': Lightbulb,
-  'AI Assistant': Bot,
-  'About': HelpCircle,
-  'Account': AccountIcon,
-};
-
 
 export function Sidebar({ user }: { user: User }) {
   const pathname = usePathname();
   
-  const navigation = navigationLinks.filter(link => link.roles.includes(user.role));
+  const navigation = navigationLinks.filter(link => user.role && link.roles.includes(user.role));
 
   return (
     <aside className="hidden w-64 flex-col border-r bg-card sm:flex">

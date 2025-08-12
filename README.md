@@ -1,5 +1,7 @@
 # storeflex
 
+This is a multi-tenant SaaS application for inventory management, built with Next.js, Firebase, and Google's Gemini AI.
+
 ## Connecting Your Own Firebase and Gemini Credentials
 
 To connect this application to your own Firebase project and use your own Gemini API key for AI features, please follow these steps.
@@ -10,11 +12,12 @@ First, you'll need a Firebase project to act as the backend for your application
 
 1.  **Create a Firebase Project**: If you don't have one already, go to the [Firebase Console](https://console.firebase.google.com/) and create a new project.
 2.  **Enable Firestore**: In your new project's dashboard, go to the "Build" section in the left sidebar and click on "Firestore Database". Click "Create database" and start in **production mode**. Choose a location closest to your users.
-3.  **Create a Web App**:
+3.  **Enable Authentication**: Go to the "Authentication" section, click "Get started", and enable the **Email/Password** sign-in provider.
+4.  **Create a Web App**:
     *   Go to your Project Settings by clicking the gear icon next to "Project Overview".
     *   In the "Your apps" section, click the web icon (`</>`) to create a new web app.
     *   Give your app a nickname and click "Register app".
-4.  **Get Firebase Config**: After registering, Firebase will display a `firebaseConfig` object. It will look something like this:
+5.  **Get Firebase Config**: After registering, Firebase will display a `firebaseConfig` object. It will look something like this:
 
     ```javascript
     const firebaseConfig = {
@@ -27,8 +30,8 @@ First, you'll need a Firebase project to act as the backend for your application
     };
     ```
 
-5.  **Create `.env` file**: In the root directory of this project, create a new file named `.env`. **Important**: This file stores your secret credentials and should not be shared publicly.
-6.  **Add Firebase Credentials to `.env`**: Copy the values from your `firebaseConfig` object into the `.env` file, using the following variable names:
+6.  **Create `.env` file**: In the root directory of this project, create a new file named `.env`. **Important**: This file stores your secret credentials and should not be shared publicly.
+7.  **Add Firebase Credentials to `.env`**: Copy the values from your `firebaseConfig` object into the `.env` file, using the following variable names:
 
     ```
     NEXT_PUBLIC_FIREBASE_API_KEY="YOUR_API_KEY"
@@ -50,6 +53,14 @@ The AI features in this app, like the Price Optimizer and barcode scanning, are 
     GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
     ```
 
-### 3. Restart Your Application
+### 3. Session Secret
+
+For secure session management, you need to add a secret key to your `.env` file. This should be a random string of at least 32 characters.
+
+```
+SESSION_SECRET="generate-a-random-32-character-string-here"
+```
+
+### 4. Restart Your Application
 
 After you've added all the credentials to your `.env` file, you must **restart the development server** for the changes to take effect.

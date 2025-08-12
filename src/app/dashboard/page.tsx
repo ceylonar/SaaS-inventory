@@ -1,6 +1,4 @@
 
-import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth';
 import { StatCard, LowStockCard, RecentActivityCard } from '@/components/dashboard/dashboard-cards';
 import { fetchDashboardData, fetchSalesData, fetchTopSellingProducts } from '@/lib/queries';
 import DynamicSalesChart from '@/components/dashboard/dynamic-sales-chart';
@@ -9,9 +7,6 @@ import { ProfitCard } from '@/components/dashboard/profit-card';
 import { PendingOrdersCard } from '@/components/dashboard/pending-orders-card';
 
 export default async function DashboardPage() {
-  const user = await getUser();
-
-  // Admin and other roles will see the full dashboard
   const dashboardData = await fetchDashboardData();
   const salesData = await fetchSalesData('monthly');
   const topProducts = await fetchTopSellingProducts();

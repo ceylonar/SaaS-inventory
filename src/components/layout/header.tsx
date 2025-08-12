@@ -12,13 +12,15 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Boxes, LayoutDashboard, Lightbulb, Menu, ShoppingCart as SalesIcon, FileText, Users, Truck, Landmark, HelpCircle, User, Receipt, ClipboardList, Bot } from 'lucide-react';
-import type { Store as StoreType } from '@/lib/types';
+import { Boxes, LayoutDashboard, Lightbulb, Menu, ShoppingCart as SalesIcon, FileText, Users, Truck, Landmark, HelpCircle, User, Receipt, ClipboardList, Bot, LogOut } from 'lucide-react';
+import type { Store as StoreType, UserProfile } from '@/lib/types';
 import type { User as AuthUser } from '@/lib/auth';
 import { useEffect, useState } from 'react';
-import { fetchStores } from '@/lib/queries';
+import { fetchStores, fetchUserProfile } from '@/lib/queries';
 import { ModeToggle } from '../mode-toggle';
 import { Logo } from '../icons/logo';
+import { logout } from '@/lib/auth';
+import { useRouter } from 'next/navigation';
 
 
 const allNavLinks = [
@@ -34,31 +36,42 @@ const allNavLinks = [
   { name: 'Reports', href: '/dashboard/reports', icon: FileText, roles: ['admin'] },
   { name: 'Price Optimizer', href: '/dashboard/price-optimizer', icon: Lightbulb, roles: ['admin'] },
   { name: 'AI Assistant', href: '/dashboard/ai-assistant', icon: Bot, roles: ['admin'] },
-  { name: 'About', href: '/dashboard/about', icon: HelpCircle, roles: ['admin', 'sales'] },
   { name: 'Account', href: '/dashboard/account', icon: User, roles: ['admin'] },
+  { name: 'About', href: '/dashboard/about', icon: HelpCircle, roles: ['admin', 'sales'] },
 ];
 
 export function Header({ user }: { user: AuthUser }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [stores, setStores] = useState<StoreType[] | null>(null);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [greeting, setGreeting] = useState('');
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   
   useEffect(() => {
     async function getData() {
         try {
-            const fetchedStores = await fetchStores();
+            const [fetchedStores, fetchedProfile] = await Promise.all([
+                fetchStores(),
+                fetchUserProfile()
+            ]);
             setStores(fetchedStores);
+            setUserProfile(fetchedProfile);
+            setGreeting(`Hello, ${fetchedProfile?.name || user.name}`);
         } catch(e) {
             console.error("Failed to fetch data:", e)
         }
     }
     getData();
-    setGreeting(`Hello, ${user.name}`);
   }, [user.name]);
 
 
-  const navigation = allNavLinks.filter(link => link.roles.includes(user.role));
+  const handleLogout = async () => {
+    await logout();
+    router.push('/');
+  };
+
+  const navigation = allNavLinks.filter(link => user.role && link.roles.includes(user.role));
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-x-4 border-b bg-card px-4 shadow-sm sm:px-6 lg:px-8">
@@ -100,6 +113,13 @@ export function Header({ user }: { user: AuthUser }) {
                     {item.name}
                     </Link>
                 ))}
+                 <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                    >
+                    <LogOut className="h-5 w-5" />
+                    Logout
+                </button>
                 </nav>
             </SheetContent>
         </Sheet>
@@ -110,24 +130,25 @@ export function Header({ user }: { user: AuthUser }) {
         {greeting && <div className="animate-fade-in-up font-semibold text-muted-foreground text-center">{greeting}</div>}
       </div>
 
-      <div className="flex justify-end items-center gap-4">
+      <div className="flex justify-end items-center gap-2">
         <ModeToggle />
-        <div className="w-[200px] hidden sm:block">
-          {stores && stores.length > 0 && (
-            <Select defaultValue={stores[0].id}>
+        <div className="w-[150px] hidden sm:block">
+          {userProfile && (
+            <Select defaultValue={userProfile?.businessName}>
                 <SelectTrigger id="store-switcher" aria-label="Select Store">
-                <SelectValue placeholder={"Select a store"} />
+                <SelectValue placeholder={userProfile.businessName} />
                 </SelectTrigger>
                 <SelectContent>
-                {stores.map((store) => (
-                    <SelectItem key={store.id} value={store.id}>
-                    {store.name}
+                <SelectItem value={userProfile.businessName}>
+                    {userProfile.businessName}
                     </SelectItem>
-                ))}
                 </SelectContent>
             </Select>
           )}
         </div>
+        <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex">
+            <LogOut className="h-5 w-5" />
+        </Button>
       </div>
     </header>
   );
