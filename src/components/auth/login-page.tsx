@@ -116,7 +116,7 @@ export function LoginPage() {
                         )}
                          <div className="space-y-2">
                             <Label htmlFor="businessName">Business Name</Label>
-                            <Input id="businessName" name="businessName" placeholder="My Awesome Store" required />
+                            <Input id="businessName" name="businessName" placeholder="My Awesome Store" required suppressHydrationWarning />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="email-signup">Email</Label>
