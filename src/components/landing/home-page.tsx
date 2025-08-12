@@ -1,50 +1,72 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/icons/logo';
-import { Boxes, Bot, ShoppingCart, BarChart, Truck, Users } from 'lucide-react';
+import { Boxes, Bot, ShoppingCart, BarChart, Truck, Users, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getUser } from '@/lib/auth';
 
 const features = [
   {
     icon: <Boxes className="h-8 w-8 text-primary" />,
     title: 'Smart Inventory',
-    description: 'Track products, manage stock levels with barcode scanning, and get low-stock alerts automatically.',
+    description: 'Effortlessly track products and services. Utilize barcode scanning for quick additions and get automated low-stock alerts to prevent stockouts.',
   },
   {
     icon: <ShoppingCart className="h-8 w-8 text-primary" />,
     title: 'Point of Sale (POS)',
-    description: 'A fast and intuitive POS system for handling sales, returns, and customer checkouts with ease.',
+    description: 'A fast, modern, and intuitive POS system for handling sales, returns, and customer checkouts with support for cash, credit, and check payments.',
   },
-  {
-    icon: <Truck className="h-8 w-8 text-primary" />,
-    title: 'Purchase Management',
-    description: 'Record purchases, manage suppliers, and automatically update your stock and cost prices.',
-  },
-  {
+   {
     icon: <Bot className="h-8 w-8 text-primary" />,
+    title: 'AI Assistant',
+    description: 'Your 24/7 business analyst. Ask any question about your sales, inventory, or customers and get instant, data-driven answers in your own language.',
+  },
+  {
+    icon: <Lightbulb className="h-8 w-8 text-primary" />,
     title: 'AI Price Optimizer',
-    description: 'Leverage AI to analyze market data and suggest the optimal selling price for your products.',
+    description: 'Leverage AI to analyze market data, competitor pricing, and sales trends to suggest the optimal selling price for maximum profitability.',
   },
   {
     icon: <Users className="h-8 w-8 text-primary" />,
     title: 'Customer & Supplier CRM',
-    description: 'Manage your contacts, track credit balances, and view complete transaction histories.',
+    description: 'Manage your contacts, track credit balances for both customers and suppliers, and view complete transaction histories in one place.',
   },
   {
     icon: <BarChart className="h-8 w-8 text-primary" />,
     title: 'Advanced Reporting',
-    description: 'Generate detailed financial ledgers and sales reports with powerful filtering and export options.',
+    description: 'Generate detailed financial ledgers and sales reports. Filter by date, type, product, or person, and export your data to CSV for analysis.',
   },
 ];
 
-export async function HomePage() {
-  const user = await getUser();
-  
+export function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-secondary/50">
+    <div className="flex flex-col min-h-screen bg-background">
+       <style jsx global>{`
+        .animated-gradient-border {
+          position: relative;
+          background-clip: padding-box;
+          border: solid 2px transparent;
+        }
+        .animated-gradient-border::before {
+          content: '';
+          position: absolute;
+          top: 0; right: 0; bottom: 0; left: 0;
+          z-index: -1;
+          margin: -2px;
+          border-radius: inherit;
+          background: linear-gradient(to right, #6EE7B7, #3B82F6, #9333EA);
+          animation: gradient-animation 4s ease infinite;
+          background-size: 200% 200%;
+        }
+        @keyframes gradient-animation {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+      `}</style>
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
           <Link href="/" className="flex items-center gap-2 font-semibold">
@@ -52,20 +74,12 @@ export async function HomePage() {
             <span className="text-xl font-bold">StoreFlex Lite</span>
           </Link>
           <div className="flex items-center gap-2">
-            {user ? (
-                 <Button asChild>
-                    <Link href="/dashboard">Go to Dashboard</Link>
-                </Button>
-            ) : (
-                <>
-                    <Button variant="ghost" asChild>
-                        <Link href="/login">Log In</Link>
-                    </Button>
-                    <Button asChild>
-                        <Link href="/login">Sign Up</Link>
-                    </Button>
-                </>
-            )}
+            <Button variant="ghost" asChild>
+                <Link href="/login">Log In</Link>
+            </Button>
+            <Button asChild>
+                <Link href="/login">Sign Up</Link>
+            </Button>
           </div>
         </div>
       </header>
@@ -74,21 +88,18 @@ export async function HomePage() {
         {/* Hero Section */}
         <section className="py-20 md:py-32">
           <div className="container mx-auto px-4 text-center md:px-6">
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent-foreground to-primary animate-fade-in-up">
               The Future of Inventory Management is Here
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               StoreFlex Lite combines powerful inventory control with cutting-edge AI analytics to help you streamline operations and maximize profitability.
             </p>
-            <div className="mt-8 flex justify-center gap-4">
-              <Button size="lg" asChild>
-                <Link href="/login">Get Started for Free</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                 <a href="#features">Explore Features</a>
+            <div className="mt-8 flex justify-center gap-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <Button size="lg" asChild className="animated-gradient-border">
+                <Link href="/login">Sign Up Now</Link>
               </Button>
             </div>
-             <div className="mt-16">
+             <div className="mt-16 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
                 <Image 
                     src="https://i.postimg.cc/135jJkKN/Group-1.png"
                     width={1000}
@@ -102,7 +113,7 @@ export async function HomePage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="bg-background py-20 md:py-32">
+        <section id="features" className="bg-secondary/50 py-20 md:py-32">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -113,16 +124,18 @@ export async function HomePage() {
               </p>
             </div>
             <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature) => (
-                <Card key={feature.title} className="flex flex-col items-center p-6 text-center">
-                  <CardHeader className="p-0">
-                    {feature.icon}
-                    <CardTitle className="mt-4">{feature.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-0 mt-2">
-                    <p className="text-muted-foreground">{feature.description}</p>
-                  </CardContent>
-                </Card>
+              {features.map((feature, index) => (
+                 <div key={feature.title} className="animated-gradient-border rounded-lg">
+                    <Card className="flex flex-col h-full items-center p-6 text-center">
+                    <CardHeader className="p-0">
+                        {feature.icon}
+                        <CardTitle className="mt-4">{feature.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-0 mt-2 flex-grow">
+                        <p className="text-muted-foreground">{feature.description}</p>
+                    </CardContent>
+                    </Card>
+                </div>
               ))}
             </div>
           </div>
@@ -139,7 +152,7 @@ export async function HomePage() {
             </p>
             <div className="mt-8">
               <Button size="lg" asChild>
-                <Link href="/login">Sign Up Now</Link>
+                <Link href="/login">Sign Up</Link>
               </Button>
             </div>
           </div>
